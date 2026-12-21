@@ -1,4 +1,8 @@
-# When Accuracy Is Not Knowledge — Empirical AI Implementation-Readiness Audit (Dhaka)
+# When Accuracy Is Not Knowledge: An Implementation-Readiness Audit of Explainable AI (Dhaka)
+
+[![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![scikit-learn](https://img.shields.io/badge/scikit--learn-1.4%2B-F7931E?logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 Code, data and results for the paper
 
@@ -13,6 +17,21 @@ This study is the empirical phase of the authors' earlier problem-discovery stud
 | **J** Distributive justice | exposure burden vs. explicit health coding, ambient-data coverage, error-rate (TPR/FPR) gaps across occupations |
 | **G** Ethical governance | SHAP stability, cross-method agreement, expert–data concordance, counterfactual actionability, re-identification risk |
 | **L** Institutional legitimacy | pooled and within-occupation AUC, leave-one-occupation-out transfer, calibration, decision-curve net benefit |
+
+## Key results
+
+Primary coding (Scenario B), exposure + demographics feature set, 5×5 repeated stratified cross-validation. Values from `results/csv/`.
+
+| Check | Result | Readiness criterion |
+|---|---:|---:|
+| Pooled AUC (XGBoost) | 0.90 ± 0.01 | ≥ 0.70 (met) |
+| Calibration error (ECE) | 0.04 | ≤ 0.05 (met) |
+| Mean AUC within occupations (artefact-corrected) | 0.56 | ≥ 0.70 (not met) |
+| Mean AUC on an unseen occupation (leave-one-occupation-out) | 0.49 | ≥ 0.65 (not met) |
+| Share of discrimination explained by occupation alone | 75% | ≤ 50% (partial) |
+| Records unique on age, sex, occupation and living area | 31% | ≤ 5% (not met) |
+
+Overall, 5 of the 18 indicators are met, 3 are partially met and 10 are not met. The full scorecard is in `results/csv/tab_scorecard.csv`.
 
 ## Repository structure
 
@@ -58,4 +77,12 @@ Run from the repository root. A full run (5×5 repeated stratified cross-validat
 
 ## Citation
 
-If you use this code or data, please cite the accompanying paper (details above).
+If you use this code or data, please cite the accompanying paper (title and authors above).
+
+## License
+
+Code is released under the [MIT License](LICENSE).
+
+## Contact
+
+Souvik Pramanik, North South University, Dhaka, Bangladesh. GitHub: [@pramanik-souvik](https://github.com/pramanik-souvik)
