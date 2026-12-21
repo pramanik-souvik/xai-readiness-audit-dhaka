@@ -81,7 +81,7 @@ If you use this code or data, please cite the accompanying paper (title and auth
 
 ## License
 
-Code is released under the [MIT License](LICENSE).
+Code is released under the [MIT License](LICENSE), copyright held jointly by the paper's authors.
 
 ## Contact
 
